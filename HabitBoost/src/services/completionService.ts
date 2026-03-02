@@ -23,8 +23,8 @@ export function subscribeToCompletions(userId: string, cutoffDate: string, onDat
 
 export async function createCompletion(payload: CompletionCreateInput): Promise<void> {
   const { userId } = payload
-  const toWrite: Record<string, unknown> = { ...payload, createdAt: serverTimestamp() }
-  delete (toWrite as any).id
+  const { id: _discarded, ...rest } = payload as CompletionCreateInput & { id?: string }
+  const toWrite: Record<string, unknown> = { ...rest, createdAt: serverTimestamp() }
   try {
     await addDoc(collection(db, 'completions'), toWrite)
   } catch (err) {

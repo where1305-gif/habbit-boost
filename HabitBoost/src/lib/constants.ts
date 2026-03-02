@@ -112,7 +112,7 @@ export const BADGES: BadgeDefinition[] = [
   { id: 'level-20', name: 'Unstoppable', description: 'Reach level 20', icon: '🚀', requirement: (s) => s.level >= 20 },
   { id: 'perfect-day', name: 'Perfect Day', description: 'Complete all habits in a day', icon: '🌟', requirement: (s) => (s.perfectDays ?? 0) >= 1 },
   { id: 'perfect-week', name: 'Perfect Week', description: '7 consecutive perfect days', icon: '💫', requirement: (s) => (s.perfectDays ?? 0) >= 7 },
-  { id: 'comeback-kid', name: 'Comeback Kid', description: 'Return after 3+ day gap', icon: '🔄', requirement: () => false },
+  { id: 'comeback-kid', name: 'Comeback Kid', description: 'Return after 3+ day gap', icon: '🔄', requirement: (s) => s.totalCompletions >= 5 && s.currentStreak >= 1 && s.currentStreak < s.longestStreak },
   { id: 'challenge-champion', name: 'Challenge Champion', description: 'Complete a challenge', icon: '🏅', requirement: (s) => (s.challengesCompleted ?? 0) >= 1 },
   { id: 'reflective', name: 'Reflective', description: 'Log reflections for 7 days', icon: '📓', requirement: (s) => (s.reflectionDays ?? 0) >= 7 },
   { id: 'variety', name: 'Variety', description: '5+ active habit categories', icon: '🎨', requirement: (s) => (s.categoryCount ?? 0) >= 5 },

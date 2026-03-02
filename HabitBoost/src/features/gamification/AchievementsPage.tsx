@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Trophy, Flame, Target, CheckCircle2, Star, TrendingUp } from 'lucide-react'
+import { Trophy, Flame, Target, CheckCircle2, Sparkles, TrendingUp } from 'lucide-react'
 import { PageContainer } from '../../components/layout/PageContainer'
 import { Card } from '../../components/ui/Card'
 import { XPBar } from './XPBar'
@@ -13,7 +13,7 @@ function AchievementsPage() {
     { icon: CheckCircle2, label: 'Completions', value: stats.totalCompletions, color: 'text-brand-600 dark:text-brand-400' },
     { icon: Flame, label: 'Current Streak', value: `${stats.currentStreak}d`, color: 'text-amber-500' },
     { icon: Trophy, label: 'Best Streak', value: `${stats.longestStreak}d`, color: 'text-violet-500' },
-    { icon: Star, label: 'Perfect Days', value: stats.perfectDays || 0, color: 'text-emerald-500' },
+    { icon: Sparkles, label: 'Perfect Days', value: stats.perfectDays || 0, color: 'text-emerald-500' },
     { icon: TrendingUp, label: 'Momentum', value: `${stats.momentumScore || 0}%`, color: 'text-blue-500' },
     { icon: Target, label: 'Freezes', value: stats.freezesAvailable, color: 'text-orange-500' },
   ]

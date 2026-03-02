@@ -30,15 +30,16 @@ function ForgotPasswordPage() {
       }
       await sendPasswordResetEmail(auth, trimmed, actionCodeSettings)
       setSent(true)
-    } catch (err: any) {
+    } catch (err: unknown) {
       logError(err, { action: 'forgot_password', feature: 'auth' })
-      const code = err?.code as string | undefined
-      if (code === 'auth/invalid-email') {
+      const fireErr = err as { code?: string; message?: string }
+      if (fireErr.code === 'auth/invalid-email') {
         setError('Please enter a valid email address')
-      } else if (code === 'auth/user-not-found') {
+      } else if (fireErr.code === 'auth/user-not-found') {
         setError('No account found for this email. You can sign up instead.')
       } else {
-        setError(err.message?.replace('Firebase: ', '') || 'Failed to send reset email')
+        const msg = err instanceof Error ? err.message.replace('Firebase: ', '') : 'Failed to send reset email'
+        setError(msg)
       }
     } finally {
       setIsLoading(false)

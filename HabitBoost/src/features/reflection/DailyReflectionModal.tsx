@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { Plus, X } from 'lucide-react'
 import { Modal } from '../../components/ui/Modal'
@@ -20,6 +20,8 @@ function DailyReflectionModal({ open, onClose, initialMood }: DailyReflectionMod
   const user = useAuthStore((s) => s.user)
   const saveReflection = useReflectionStore((s) => s.saveReflection)
   const getTodayReflection = useReflectionStore((s) => s.getTodayReflection)
+  const getTodayRef = useRef(getTodayReflection)
+  getTodayRef.current = getTodayReflection
 
   const [mood, setMood] = useState<MoodScore | null>(null)
   const [note, setNote] = useState('')
@@ -30,7 +32,7 @@ function DailyReflectionModal({ open, onClose, initialMood }: DailyReflectionMod
 
   useEffect(() => {
     if (open) {
-      const existing = getTodayReflection()
+      const existing = getTodayRef.current()
       if (existing) {
         setMood(existing.mood)
         setNote(existing.note)
@@ -44,7 +46,7 @@ function DailyReflectionModal({ open, onClose, initialMood }: DailyReflectionMod
         setGratitude('')
       }
     }
-  }, [open, getTodayReflection, initialMood])
+  }, [open, initialMood])
 
   function addWin() {
     if (winInput.trim() && wins.length < 5) {

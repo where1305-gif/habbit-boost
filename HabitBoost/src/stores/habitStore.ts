@@ -95,7 +95,7 @@ export const useHabitStore = create<HabitStore>((set, get) => ({
       notes: '',
       duration: 0,
     })
-    applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
+    await applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
   },
 
   incrementQuantity: async (userId, habit, amount) => {
@@ -123,7 +123,7 @@ export const useHabitStore = create<HabitStore>((set, get) => ({
     if (isNowComplete && !existing?.completed) {
       const xpMultiplier = getDifficultyXPMultiplier(habit.difficulty)
       const xpEarned = Math.round(XP_PER_COMPLETION * xpMultiplier)
-      applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
+      await applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
     }
   },
 
@@ -152,7 +152,7 @@ export const useHabitStore = create<HabitStore>((set, get) => ({
     if (isNowComplete && !existing?.completed) {
       const xpMultiplier = getDifficultyXPMultiplier(habit.difficulty)
       const xpEarned = Math.round(XP_PER_COMPLETION * xpMultiplier)
-      applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
+      await applyCompletionReward({ userId, xpEarned, date: today, habitId: habit.id })
     }
   },
 

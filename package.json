@@ -6,6 +6,10 @@
     "HabitBoost",
     "apps/mobile"
   ],
+  "overrides": {
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25"
+  },
   "scripts": {
     "web:dev": "npm --workspace HabitBoost run dev",
     "web:build": "npm --workspace HabitBoost run build",

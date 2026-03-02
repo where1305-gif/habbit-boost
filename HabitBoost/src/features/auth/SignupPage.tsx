@@ -47,8 +47,8 @@ function SignupPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters')
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters')
       return
     }
     setError('')
@@ -93,9 +93,10 @@ function SignupPage() {
         throw err
       }
       navigate('/onboarding')
-    } catch (err: any) {
+    } catch (err: unknown) {
       logError(err, { action: 'signup', feature: 'auth', userId: auth.currentUser?.uid })
-      setError(err.message?.replace('Firebase: ', '') || 'Signup failed')
+      const message = err instanceof Error ? err.message : 'Signup failed'
+      setError(message.replace('Firebase: ', ''))
     } finally {
       setIsLoading(false)
     }

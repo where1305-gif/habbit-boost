@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { Trophy, Flame, CheckCircle2, Star } from 'lucide-react'
+import { Trophy, Flame, CheckCircle2, Sparkles } from 'lucide-react'
 import { Card } from '../../components/ui/Card'
 import { useHabitStore } from '../../stores/habitStore'
 import { useDerivedStats } from '../../hooks/useDerivedStats'
@@ -50,7 +50,7 @@ function WeeklyReviewCard() {
     >
       <Card padding="md">
         <div className="flex items-center gap-2 mb-3">
-          <Star className="w-4 h-4 text-amber-500" />
+          <Sparkles className="w-4 h-4 text-amber-500" />
           <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200">This Week</h3>
         </div>
 
@@ -71,7 +71,7 @@ function WeeklyReviewCard() {
             <p className="text-[10px] text-gray-500 dark:text-gray-400">Rate</p>
           </div>
           <div className="bg-emerald-50 dark:bg-emerald-900/10 rounded-xl p-2.5 text-center">
-            <Star className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
+            <Sparkles className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
             <p className="text-lg font-bold text-emerald-500">{review.perfectDaysThisWeek}</p>
             <p className="text-[10px] text-gray-500 dark:text-gray-400">Perfect Days</p>
           </div>

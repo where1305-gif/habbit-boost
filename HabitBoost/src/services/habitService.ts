@@ -1,5 +1,5 @@
 import type { Habit } from '../types'
-import { addDoc, collection, deleteDoc, doc, onSnapshot, query, serverTimestamp, updateDoc, where } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, deleteField, doc, onSnapshot, query, serverTimestamp, updateDoc, where } from 'firebase/firestore'
 import { db } from '../lib/firebase'
 import { logError, logFirestoreError } from '../lib/logger'
 
@@ -82,7 +82,7 @@ export async function resumeHabit(habitId: string): Promise<void> {
   await updateDoc(doc(db, 'habits', habitId), {
     status: 'active',
     isActive: true,
-    pausedAt: null,
+    pausedAt: deleteField(),
     updatedAt: serverTimestamp(),
   })
 }

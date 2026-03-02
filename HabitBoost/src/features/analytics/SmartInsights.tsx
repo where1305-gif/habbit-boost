@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { Lightbulb, TrendingUp, TrendingDown, Star, AlertTriangle } from 'lucide-react'
+import { Lightbulb, TrendingUp, TrendingDown, Sparkles, AlertTriangle } from 'lucide-react'
 import { Card } from '../../components/ui/Card'
 import { useHabitStore } from '../../stores/habitStore'
 import { getDayOfWeekName } from '../../lib/dateUtils'
@@ -38,11 +38,12 @@ function SmartInsights({ completions, days }: SmartInsightsProps) {
       const dow = new Date(c.date + 'T00:00:00').getDay()
       dowCounts[dow]++
     }
-    const dowRates = dowCounts.map((count, i) => dowTotals[i] > 0 ? count / dowTotals[i] : 0)
-    const bestDow = dowRates.indexOf(Math.max(...dowRates))
-    const worstDow = dowRates.indexOf(Math.min(...dowRates.filter((r) => r >= 0)))
+    const dowRates = dowCounts.map((count, i) => dowTotals[i] > 0 ? count / dowTotals[i] : -1)
+    const activeRates = dowRates.filter((r) => r >= 0)
+    const bestDow = dowRates.indexOf(Math.max(...activeRates, 0))
+    const worstDow = activeRates.length > 0 ? dowRates.indexOf(Math.min(...activeRates)) : -1
 
-    if (dowRates[bestDow] > 0) {
+    if (bestDow >= 0 && worstDow >= 0 && dowRates[bestDow] > 0) {
       const diff = Math.round(((dowRates[bestDow] - dowRates[worstDow]) / (dowRates[worstDow] || 1)) * 100)
       if (diff > 20) {
         results.push({
@@ -64,7 +65,7 @@ function SmartInsights({ completions, days }: SmartInsightsProps) {
       const rate = Math.round((sortedHabits[0][1] / days.length) * 100)
       if (strongestHabit && rate > 50) {
         results.push({
-          icon: Star,
+          icon: Sparkles,
           text: `Your strongest habit is "${strongestHabit.title}" with a ${rate}% completion rate.`,
           type: 'positive',
         })
@@ -95,7 +96,7 @@ function SmartInsights({ completions, days }: SmartInsightsProps) {
     ).length
     if (perfectDays > 0) {
       results.push({
-        icon: Star,
+        icon: Sparkles,
         text: `You had ${perfectDays} perfect day${perfectDays > 1 ? 's' : ''} in this period!`,
         type: 'positive',
       })

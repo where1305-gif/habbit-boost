@@ -26,8 +26,8 @@ function showNotification(title: string, body: string) {
     try {
       new Notification(title, {
         body,
-        icon: '/vite.svg',
-        badge: '/vite.svg',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
         tag: 'habitboost-reminder',
       })
     } catch {

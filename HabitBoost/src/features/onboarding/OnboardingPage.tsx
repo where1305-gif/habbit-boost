@@ -70,8 +70,7 @@ function OnboardingPage() {
       navigate('/app', { replace: true })
     } catch (err) {
       logError(err, { action: 'onboarding_complete', feature: 'onboarding', userId: user?.uid })
-      toast.error("We couldn't save. Taking you to the dashboard.")
-      navigate('/app', { replace: true })
+      toast.error("Something went wrong. Please try again.")
     } finally {
       setIsSubmitting(false)
     }

@@ -30,9 +30,9 @@ function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password)
       navigate('/app')
-    } catch (err: any) {
+    } catch (err: unknown) {
       logError(err, { action: 'login', feature: 'auth' })
-      const msg = err.message?.replace('Firebase: ', '') || 'Login failed'
+      const msg = err instanceof Error ? err.message.replace('Firebase: ', '') : 'Login failed'
       setError(msg)
     } finally {
       setIsLoading(false)

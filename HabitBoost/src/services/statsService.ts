@@ -30,19 +30,21 @@ export async function ensureUserStatsExists(userId: string, defaults: UserStats)
   }
 }
 
-export function applyCompletionReward(params: { userId: string; xpEarned: number; date: string; habitId: string }): void {
+export async function applyCompletionReward(params: { userId: string; xpEarned: number; date: string; habitId: string }): Promise<void> {
   const { userId, xpEarned, date, habitId } = params
-  updateDoc(doc(db, 'userStats', userId), {
-    xp: increment(xpEarned),
-    totalCompletions: increment(1),
-    lastActiveDate: date,
-  }).catch((err) =>
+  try {
+    await updateDoc(doc(db, 'userStats', userId), {
+      xp: increment(xpEarned),
+      totalCompletions: increment(1),
+      lastActiveDate: date,
+    })
+  } catch (err) {
     logFirestoreError(err, {
       path: 'userStats/' + userId,
       action: 'update_userStats_after_completion',
       userId,
       extra: { habitId },
-    }),
-  )
+    })
+  }
 }
 

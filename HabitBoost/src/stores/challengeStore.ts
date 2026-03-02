@@ -16,7 +16,6 @@ interface ChallengeStore {
   }) => Promise<void>
   completeChallenge: (challengeId: string) => Promise<void>
   abandonChallenge: (challengeId: string) => Promise<void>
-  incrementDay: (challengeId: string) => Promise<void>
 
   getActiveChallenges: () => Challenge[]
   getCompletedChallenges: () => Challenge[]
@@ -50,17 +49,6 @@ export const useChallengeStore = create<ChallengeStore>((set, get) => ({
 
   abandonChallenge: async (challengeId) => {
     await updateChallenge(challengeId, { status: 'abandoned' })
-  },
-
-  incrementDay: async (challengeId) => {
-    const challenge = get().challenges.find((c) => c.id === challengeId)
-    if (!challenge) return
-    const newDays = challenge.completedDays + 1
-    const updates: Record<string, unknown> = { completedDays: newDays }
-    if (newDays >= challenge.duration) {
-      updates.status = 'completed'
-    }
-    await updateChallenge(challengeId, updates)
   },
 
   getActiveChallenges: () => get().challenges.filter((c) => c.status === 'active'),

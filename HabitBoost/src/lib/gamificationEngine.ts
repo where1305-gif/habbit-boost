@@ -3,10 +3,18 @@ import { db } from './firebase'
 import { logError } from './logger'
 import { todayStr } from './dateUtils'
 import { XP_PERFECT_DAY_BONUS, BADGES, getLevelFromXP } from './constants'
-import { computeStreak, computePerfectDays, computeMomentum } from '../hooks/useDerivedStats'
+import { computeStreak, computePerfectDays, computeMomentum } from './statsUtils'
 import type { Habit, HabitCompletion, UserStats, Challenge } from '../types'
 
+let challengeIncrementedDate = ''
 const challengeIncrementedToday = new Set<string>()
+
+function ensureChallengeSetFresh(today: string) {
+  if (challengeIncrementedDate !== today) {
+    challengeIncrementedToday.clear()
+    challengeIncrementedDate = today
+  }
+}
 
 export function runGamificationUpdate(
   userId: string,
@@ -17,6 +25,7 @@ export function runGamificationUpdate(
   reflectionCount = 0,
 ) {
   const today = todayStr()
+  ensureChallengeSetFresh(today)
   const todayCompletions = completions.filter((c) => c.date === today && c.completed)
 
   const updates: Record<string, unknown> = {}

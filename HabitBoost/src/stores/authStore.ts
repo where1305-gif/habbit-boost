@@ -37,7 +37,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
         set({ user, profile: null, isLoading: false, isInitialized: true })
         try {
           const profileDoc = await getDoc(doc(db, 'users', user.uid))
-          if (profileDoc.exists()) {
+          if (auth.currentUser?.uid === user.uid && profileDoc.exists()) {
             set({ profile: profileDoc.data() as UserProfile })
           }
         } catch (err) {
