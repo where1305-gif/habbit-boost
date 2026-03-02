@@ -1,0 +1,61 @@
+---
+description: HabitBoost project stack, architecture, code style, Firebase patterns, and visual standards
+globs: **/*.{ts,tsx}
+---
+
+# HabitBoost Stack
+- React 18 + TypeScript + Vite
+- Firebase (Auth + Firestore)
+- Tailwind CSS + Lucide icons
+- Zustand for state management
+- React Router for routing
+- Framer Motion for animations
+- Recharts for analytics
+- Radix UI for accessible primitives
+- Sonner for toast notifications
+
+# Architecture
+- Feature-based folder structure: src/features/{feature}/
+- UI primitives in src/components/ui/
+- Layout components in src/components/layout/
+- Zustand stores in src/stores/ (authStore, habitStore, uiStore, gamificationStore)
+- Firebase services in src/services/ or src/lib/
+- Types in src/types/index.ts (single source of truth)
+- Design tokens in src/lib/tokens.ts
+- Constants and helpers in src/lib/constants.ts
+
+# Code Style
+- Use function components (not const arrow)
+- Early returns for loading/errors
+- Descriptive names: handleClick, isLoading, toggleCompletion
+- Tailwind only (no CSS modules or styled-components)
+- Mobile-first: base → sm: → lg:
+- Use cn() utility from src/lib/cn.ts for conditional classes
+- All colors should reference brand-* or Tailwind palette, never raw hex
+
+# Firebase Patterns
+- onAuthStateChanged via authStore.initialize()
+- where('userId', '==', uid) on all user-scoped queries
+- Optimistic UI updates where possible
+- serverTimestamp() for all timestamps
+- Zustand stores subscribe to Firestore via onSnapshot
+
+# Visual Standards
+- Cards: rounded-2xl, shadow-sm, border border-gray-100 dark:border-slate-800
+- Dark mode: dark:bg-slate-900 dark:text-white, class-based via useUIStore
+- Buttons: brand-600, rounded-xl, active:scale-[0.98], 44px min touch target
+- Transitions: transition-all duration-200 or Framer Motion springs
+- Max content width: max-w-5xl (dashboard), max-w-2xl (forms/profile)
+
+# Layout
+- AppShell: sidebar (desktop) + top bar + bottom tab bar (mobile)
+- Pages use PageContainer component for consistent padding/max-width
+- Sidebar: 240px expanded, 68px collapsed, hidden on mobile
+- Bottom tabs: fixed, 4 items, visible only on mobile (lg:hidden)
+
+# Routing
+- / → Landing page (public)
+- /login, /signup, /forgot-password → Auth pages
+- /onboarding → 3-step onboarding
+- /app → Dashboard (AuthGuard protected)
+- /app/analytics, /app/achievements, /app/profile, /app/settings

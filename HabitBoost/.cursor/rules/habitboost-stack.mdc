@@ -1,0 +1,35 @@
+---
+description: HabitBoost project stack, code style, Firebase patterns, and visual standards
+globs: **/*.{ts,tsx}
+---
+
+# HabitBoost Stack
+- React 18 + TypeScript + Vite
+- Firebase (Auth + Firestore)
+- Tailwind CSS + Lucide icons
+
+# Code Style
+- Use function components (not const)
+- Early returns for loading/errors
+- Descriptive names: handleClick, isLoading
+- Tailwind only (no CSS files)
+- Mobile-first: base → sm: → lg:
+
+# Firebase Patterns
+- onAuthStateChanged in useEffect
+- where('userId', '==', uid) for security
+- Optimistic UI updates
+
+# Visual Standards
+- Cards: rounded-2xl, shadow-sm, border border-gray-100
+- Dark mode: dark:bg-slate-900 dark:text-white
+- Max-width: max-w-2xl mx-auto
+- Transitions: transition-all duration-300
+
+# Layout
+- Main container: flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24
+- Content column: max-w-2xl mx-auto space-y-6
+- Theme state: `theme` ('light' | 'dark'), sync to document.documentElement.classList and localStorage
+
+# Header
+- Glassmorphic: backdrop-blur-xl, bg-white/80 or dark:bg-slate-900/80, border-b
